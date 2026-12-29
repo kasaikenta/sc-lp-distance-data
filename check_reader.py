@@ -85,7 +85,7 @@ def main():
         assert f[5][0]==n
         for w,depth in [(32,6),(34,6),(36,7),(38,7),(40,7),(42,7)]:
             assert f[depth]==checks['fr'][side+str(w)]
-        for name,depth in [('../weight32.json',6),('pass34.json',6),('result36.json',7)]:
+        for name,depth in [('../weight32.json',6),('pass34.json',6),('result36.json',7),('result38.json',7)]:
             assert f[depth]==read(name)['boundary'][side]
         print('APM',side,'depth 5 count, depths 6 and 7 ordered digests:',[v[0] for v in f.values()],flush=True)
     check_rows()

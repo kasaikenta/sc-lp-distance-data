@@ -76,9 +76,9 @@ while f:
     if x.bit_length()<f.bit_length(): x,f=f,x
     x^=f<<(x.bit_length()-f.bit_length())
     if not x: x,f=f,0
-assert x==3 and math.gcd(38,388)==2
-print('APM rotations, recorded fixed supports, translated ranks, intersection and gcd verified')
+assert x==3 and math.gcd(40,388)==4
+print('APM rotations, recorded rotation-invariant supports, translated ranks, intersection and gcd verified')
 for k in ('ring44','pass34','result36'):
     r=json.loads(read('evidence/'+k+'.json'))
     assert r['lower']=={'ring44':46,'pass34':36,'result36':38}[k]
-print('Recorded thresholds verified. Historical traversals were not repeated.')
+print('Earlier cutoffs through APM weight 36 and CPM weight 44 verified. Historical traversals were not repeated.')

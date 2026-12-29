@@ -105,14 +105,19 @@ def affine(name):
         H[h]=rows
         girth8(rows,3880)
         if name=='code':plot_affine(rows,h)
-        print(name,h,rows[0],len(dots))
+        print('APM',h,rows[0],len(dots))
         Path(name+'-H'+h+'.txt').write_bytes(data(rows))
     verify(H,3880,3,[1453,1453])
     for side in 'XZ':
         V=read('upper48.json')[side]
         require(len(set(V))==len(V)==48 and rank(H[side]+[V])==1454)
         require(all(len(set(V)&set(r))%2==0 for r in H['Z' if side=='X' else 'X']))
+    x=read('witness40.json')['support']
+    require(len(set(x))==len(x)==40 and rank(H['X']+[x])==1454)
+    require(all(len(set(x)&set(r))%2==0 for r in H['Z']))
     w=read('upper48.json')
+    require(set(x)&set(w['Z'])=={811})
+    print('APM X logical weight',len(x),'intersection with invariant Z',[811])
     require(set(w['X'])&{q//485*485+(q+40)%485 for q in w['Z']}=={1342})
 
 def cyclic():
@@ -125,7 +130,7 @@ def cyclic():
     F=[list(map(int,r.split())) for r in Path('code.cpm').read_text().splitlines()[2:]]
     require(all(F[i][c]%199==E[i][c]%199 and F[i][c]%2==B[i][c] for i in range(8) for c in range(10)))
     D=[[M[i]-E[i][c]-S[c] for c in range(10)] for i in range(8)]
-    print('M',M,'D',D)
+    print('CPM r',M,'D',D)
     require(max(map(max,D))==51 and min(map(min,D))==0)
     for h,side in enumerate('XZ'):
         file=Path('H'+side+'-199.txt')
@@ -144,7 +149,7 @@ def cyclic():
                 require((y-x)%199==D[i][c] and (3*y//199-3*x//199)%3 in (0,1))
                 dots.add((x,y))
         require(dots=={(x,(x+d)%199) for x in range(199) for r in D[4*h:4*h+4] for d in r})
-        print('cyclic',side,len(dots),rows[0],len(qc))
+        print('CPM',side,len(dots),rows[0],len(qc))
         Path('block-H'+side+'-199.txt').write_bytes(data([sorted(row) for row in qc]))
         plot_cyclic(qc,side)
     Path('delays-199.json').write_text(json.dumps(D)+'\n')

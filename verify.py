@@ -71,7 +71,7 @@ def main():
             shutil.copyfile(p,root/name)
         print('Verified',len(lines),'SHA-256 digests.',flush=True)
         check_early(root)
-        for script in ('from_compact','reproduce','check_paper','check_joint','check_evidence','check_reader'):
+        for script in ('from_compact','reproduce','check_paper','check_joint','check_evidence','check_reader','check_ring','check_distance40'):
             run=subprocess.run([sys.executable,'-B',script+'.py'],cwd=root,check=True,
                                stdout=subprocess.PIPE if script=='reproduce' else None)
             if script=='reproduce':

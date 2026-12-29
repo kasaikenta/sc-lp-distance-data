@@ -51,9 +51,13 @@ def build(p,m,J,L,a,b,D):
             rows.append(','.join(map(str,row)))
         if h=='X':
             if p==199:
-                assert 811 in H[643] and (1,197) in phase_blocks and D[1][2]==3
+                assert 811 in H[643] and len(phase_blocks[1,197])==2 and D[1][2]==3
             else:
                 assert 1032 in H[353] and len(phase_blocks[30,0])==15
+        elif p==199:
+            assert 811 in H[80] and len(phase_blocks[197,197])==10
+        else:
+            assert 1032 in H[228] and (8,0) in phase_blocks
         path=Path(f'Phi-{h}-{N*L}.csv')
         data=('\n'.join(rows)+'\n').encode()
         if '--write' in sys.argv:path.write_bytes(data)
@@ -74,7 +78,7 @@ assert json.loads(material('labels.json'))=={'E':E,'B':[[f%2 for f in row]for ro
 build(199,2,4,10,[[1]*10 for _ in range(8)],F,D)
 assert all(v%97==1 and v%5!=0 for row in a for v in row)
 D=[[(13*x+R[i]+C[c])%97 for c,x in enumerate(row)]for i,row in enumerate(b)]
-assert max(map(max,D))==30
+assert max(map(max,D))==30 and D==json.loads(material('delays-97.json'))
 for i in range(3):
     for j in range(3,6):
         matches=Counter()

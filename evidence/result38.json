@@ -1,0 +1,146 @@
+{
+  "weight": 38,
+  "depth": 7,
+  "mode": 5,
+  "units_per_sector": 192000,
+  "roots": 10,
+  "multiplier": 7919,
+  "boundary": {
+    "X": [
+      244722,
+      "f8273afa4884cd6d9729ff8926b61b0fd95213520a600948c406a38795a933d5"
+    ],
+    "Z": [
+      243708,
+      "2ad33c575b472f3e3ef9043bbc468bbfc35174bc788bcac57d79e5798b6b181d"
+    ]
+  },
+  "completed": 384000,
+  "remaining": 0,
+  "hits": [],
+  "lower": 40,
+  "nodes": 15119512210004,
+  "batches": [
+    {
+      "platform": "TSUBAME",
+      "method": 0,
+      "completed": 110085,
+      "X": 55001,
+      "Z": 55084,
+      "visits": 14376745909586,
+      "bitmap_sha256": "ecb074813be4dcdac3e8306e41cccad60784979059e2f118de1b1ac6736cd788"
+    },
+    {
+      "platform": "local",
+      "method": 1,
+      "completed": 9011,
+      "X": 4505,
+      "Z": 4506,
+      "visits": 216614372268,
+      "bitmap_sha256": "075b5f244f1ef56bb4bf243267e6baeedc5e5ade52709d973e647718266433e1"
+    },
+    {
+      "platform": "TSUBAME",
+      "method": 2,
+      "completed": 256504,
+      "X": 128294,
+      "Z": 128210,
+      "visits": 509001354272,
+      "bitmap_sha256": "63f7b2fec2af611136b9dce2f96c14f636b8b21e78a935a9992a860f03e7fe98"
+    },
+    {
+      "platform": "local",
+      "method": 2,
+      "completed": 8400,
+      "X": 4200,
+      "Z": 4200,
+      "visits": 17150573878,
+      "bitmap_sha256": "6600ba7c7b4b743aec657d1db9e8200c98e96249fb348e93b7f3884dbc20afa5"
+    }
+  ],
+  "replayed": [
+    [
+      118173,
+      45981,
+      1,
+      243708,
+      10,
+      30,
+      []
+    ],
+    [
+      164552,
+      47293,
+      1,
+      244722,
+      10,
+      31,
+      []
+    ],
+    [
+      372474,
+      47293,
+      1,
+      244722,
+      10,
+      30,
+      []
+    ],
+    [
+      376521,
+      24069984,
+      1,
+      243708,
+      10,
+      5985,
+      []
+    ],
+    [
+      366827,
+      15153424,
+      1,
+      243708,
+      10,
+      4117,
+      []
+    ],
+    [
+      371246,
+      6329300,
+      1,
+      244722,
+      10,
+      1411,
+      []
+    ],
+    [
+      368119,
+      15722200,
+      1,
+      243708,
+      10,
+      5231,
+      []
+    ],
+    [
+      372286,
+      47293,
+      1,
+      244722,
+      10,
+      29,
+      []
+    ]
+  ],
+  "files": {
+    "code.json": "eb2bc3a621536d3eb219eb9091ac108ab211c647049451989a8e568de5129f56",
+    "HX.txt": "ae4aeb64e29d69ffa8aa9cd841e6dc9f0d999883b0d594bcc92e0b2a473cec83",
+    "HZ.txt": "329b94c324ffe82a09ed269d2c7d8ee44f4b36aff0222a5374259294480f5cf0",
+    "search.py": "274e5fceadcded89e5ab24e70a88c83a5e7b7cf6dc758f4aa42079081f6f6c85",
+    "spatial.cpp": "e0656c41443983f0150f5e7f9f56ed84edc51249b5ede7a2f975b4e7f52a3795",
+    "spatial_mp.cpp": "9da5867d4ff871f27c9166b4e9d189bfaeafced010d3a01a1709b128b21f3c43",
+    "spatial_adaptive.cpp": "603bc125f749e69ba3cc0fb061aeea1acf24d19477525641a22712513805810e",
+    "spatial_bound.cpp": "44416aad034b09965bdd366a9d28b4ef94ae5d0d7404186ce0e0c851a03d07bf",
+    "w38.jsonl.gz": "25283509f00d888a08dc770c87bc9d4f002d39f21dac5793602611044a06591c"
+  }
+}
