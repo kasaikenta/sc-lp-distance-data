@@ -1,0 +1,167 @@
+{
+  "n": 3980,
+  "k": 802,
+  "lower": 46,
+  "upper": 84,
+  "config": "e713756e9927af8088d1e22fb3f54cc609a0f251bd8490a4683543a89cc5c7d6",
+  "window": {
+    "weight_limit": 44,
+    "parts": 37288,
+    "visits": 5682402914453,
+    "sha256": "32f90b903395b2efecc3dcfb7a600a01e2e91ad2469cab236df5c6a55a206a76",
+    "frontier": "c873d57834190652085a70491d5af006364a1a156c20f64282847a72d6bddf0d",
+    "rechecked_logs": true,
+    "reran_entire_old_DFS": false
+  },
+  "ring": {
+    "status": {
+      "complete": 29,
+      "timed_out": 1
+    },
+    "completed": 412206,
+    "total": 412206,
+    "remaining": 0,
+    "not_in_snapshot": 0,
+    "repeated_gaps": [],
+    "paths_completed": 44074291,
+    "suffix_visits": 110299656696830,
+    "deepest": 37,
+    "finished_core_hours": 10281.48,
+    "verified_ring": true,
+    "archive": "54e8dac5dec0100a2245b2ad2e3a8089b7544dddb1dfaa2d2d87d49491f0ba9f",
+    "split": {
+      "archive": "9b0edc9322a09467270e39f6e32586f22e329569505d035db156f96ef4c2711a",
+      "config": "ab5ca04e625cebc0ae211dad1bbd468fd01e488c42712af19e3a6048b82ac5f9",
+      "parent": 67444,
+      "frontier": "91ecb37346749748d44ae2b7bd1abe036a1d8898ee06b8501b5f225eb563edc1",
+      "status": {
+        "complete": 8
+      },
+      "total": 4800,
+      "completed": 4800,
+      "remaining": 0,
+      "paths": 9873787,
+      "deepest": 34,
+      "not_in_snapshot": 0,
+      "suffix_visits": 134922025265,
+      "ms": 65786059,
+      "complete": true
+    }
+  },
+  "unique_visits": 110299663621660,
+  "reference": {
+    "config": "e713756e9927af8088d1e22fb3f54cc609a0f251bd8490a4683543a89cc5c7d6",
+    "source": "0c3e4e2279f7ba984c29ac6eb1457ce2cb20adde7a0ea2329189b0ff5a6c14d4",
+    "matched": [
+      [
+        404756,
+        4944276,
+        2,
+        25,
+        2348,
+        41636,
+        10461
+      ],
+      [
+        411029,
+        5100404,
+        2,
+        28,
+        2599,
+        32717,
+        7629
+      ],
+      [
+        411785,
+        5185539,
+        2,
+        27,
+        2457,
+        38818,
+        9944
+      ],
+      [
+        411038,
+        5483007,
+        2,
+        27,
+        2550,
+        32717,
+        7629
+      ],
+      [
+        410709,
+        5506561,
+        2,
+        28,
+        2385,
+        39069,
+        9580
+      ],
+      [
+        411110,
+        5581783,
+        2,
+        26,
+        2094,
+        32717,
+        7629
+      ],
+      [
+        60379,
+        60437462,
+        4,
+        27,
+        16250,
+        784276,
+        114028
+      ],
+      [
+        171442,
+        90564138,
+        4,
+        28,
+        25672,
+        762519,
+        112244
+      ]
+    ]
+  },
+  "split_reference": {
+    "archive": "9b0edc9322a09467270e39f6e32586f22e329569505d035db156f96ef4c2711a",
+    "frontier": "91ecb37346749748d44ae2b7bd1abe036a1d8898ee06b8501b5f225eb563edc1",
+    "matched": [
+      [
+        1849,
+        4800,
+        3434848,
+        9873787,
+        2057,
+        16597,
+        784276,
+        43,
+        120,
+        4,
+        21807816,
+        29,
+        114028
+      ],
+      [
+        1864,
+        4800,
+        3434848,
+        9873787,
+        2057,
+        16597,
+        784276,
+        43,
+        120,
+        4,
+        22009008,
+        28,
+        114028
+      ]
+    ],
+    "ref": "f59b85c745dd7bb188d52320ceef3b52c366579db304e19df797ef2f78dbc6e5"
+  }
+}

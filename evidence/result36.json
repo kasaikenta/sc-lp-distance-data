@@ -1,0 +1,43 @@
+{
+  "weight": 36,
+  "completed": 192000,
+  "total": 192000,
+  "remaining": 0,
+  "nodes": 6339038090760,
+  "hits": [],
+  "ready": true,
+  "config": "0985d563ab5ebbbfd57868c1ac8bf2d39546b60f7afe568185f86d691c5ed18d",
+  "boundary": {
+    "X": [
+      244722,
+      "f8273afa4884cd6d9729ff8926b61b0fd95213520a600948c406a38795a933d5"
+    ],
+    "Z": [
+      243708,
+      "2ad33c575b472f3e3ef9043bbc468bbfc35174bc788bcac57d79e5798b6b181d"
+    ]
+  },
+  "replayed": [
+    [
+      140890,
+      3937892,
+      2,
+      244722,
+      10,
+      5913,
+      []
+    ],
+    [
+      185301,
+      5982702,
+      2,
+      243708,
+      10,
+      6293,
+      []
+    ]
+  ],
+  "excluded_through": 36,
+  "lower": 38,
+  "fast_source_sha256": "3afb250f391524ed57ac1c2847c9a49f660fc0af07b0cf3ab4ba4dfbbd223d12"
+}

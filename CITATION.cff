@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the release used for your analysis and give its commit identifier."
+type: dataset
+title: "Data for Spatial Coupling for Minimum Distance Verification of Quantum LDPC Codes"
+authors:
+  - family-names: Kasai
+    given-names: Kenta
+version: 1.0.0
+date-released: 2026-12-29
+repository-code: "https://github.com/kasaikenta/sc-lp-distance-data"
+url: "https://github.com/kasaikenta/sc-lp-distance-data/releases/tag/v1.0.0"
