@@ -5,7 +5,7 @@ title: "Data for Spatial Coupling for Minimum Distance Verification of Quantum L
 authors:
   - family-names: Kasai
     given-names: Kenta
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-29
 repository-code: "https://github.com/kasaikenta/sc-lp-distance-data"
-url: "https://github.com/kasaikenta/sc-lp-distance-data/releases/tag/v1.0.0"
+url: "https://github.com/kasaikenta/sc-lp-distance-data/releases/tag/v1.1.0"

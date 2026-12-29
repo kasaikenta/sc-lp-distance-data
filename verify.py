@@ -71,11 +71,11 @@ def main():
             shutil.copyfile(p,root/name)
         print('Verified',len(lines),'SHA-256 digests.',flush=True)
         check_early(root)
-        for script in ('from_compact','reproduce','check_paper','check_joint','check_evidence'):
+        for script in ('from_compact','reproduce','check_paper','check_joint','check_evidence','check_reader'):
             run=subprocess.run([sys.executable,'-B',script+'.py'],cwd=root,check=True,
                                stdout=subprocess.PIPE if script=='reproduce' else None)
             if script=='reproduce':
                 assert run.stdout==(root/'checks.txt').read_bytes()
-        print('All checks passed. No historical traversal was replayed.')
+        print('All checks passed. No full distance search was rerun.')
 if __name__=='__main__':
     main()

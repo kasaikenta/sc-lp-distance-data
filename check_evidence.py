@@ -81,3 +81,44 @@ for w in [38,40,42,'full38']:
   assert sum(x[k][0] for x in a)==t[k][0] and abs(sum(x[k][1] for x in a)-t[k][1])<1e-6
  assert abs(t['mp'][1]/t['adaptive'][1]-t['ratio'])<1e-6
  print('CPU',w,round(t['ratio'],2))
+
+assert sha('window-frontier.txt')==R['window']['frontier']
+assert read('frontier.json')['summary']=={k:sum(x[k] for x in B) for k in ('roots','paths','prefix')}
+for src in ('spatial.cpp','spatial_fast.cpp'):
+ assert (E/src).read_bytes()==(E.parent/('weight32-'+src)).read_bytes()
+for side in 'XZ':
+ f='H'+side+'.txt'
+ assert sha(f)==read('pass34.json')['cfg']['hashes'][f]
+assert len(A)==144 and set(x['w'] for x in A)=={38,40,42}
+for w in [38,40,42,'full38']:
+ data=pairs['runs'] if w=='full38' else [x for x in A if x['w']==w]
+ if w!='full38':
+  assert sum(x['sample']==0 for x in data)==2
+  for x in data:
+   size={'X':244722,'Z':243708}[x['side']]
+   s=x['stratum']
+   assert 0<=s<24 and size*s//24<=x['idx']<size*(s+1)//24
+   assert type(x['sample'])==int and x['sample']>=0
+ for k in ['mp','adaptive']:
+  for x in data:
+   assert len(x[k])==5 and all(0<=a<math.inf for a in x[k])
+  totals=T['measurements'][str(w)][k]
+  assert len(totals)==5
+  for j,expected in enumerate(totals):
+   assert math.isclose(math.fsum(x[k][j] for x in data),expected,rel_tol=0,abs_tol=1e-8),(w,k,j)
+print('Timing: all five columns summed for both methods in each comparison.')
+from timing import samples
+from paths import verify_paths
+verify_paths(samples())
+ids=[v['id'] for v in pairs['runs']]
+assert ids==[8016,7289,2602,7989,2422,5417]
+assert len({(i%2,7919*(i//2)%192000) for i in ids})==6
+assert sum(i%2 for i in ids)==3
+for i in ids:
+ assert len(range(7919*(i//2)%192000,(244722,243708)[i%2],192000))==1
+for side,w,case,_ in read('checks.json')['records']:
+ if isinstance(case,dict):
+  i=case['id']
+  paired=next(r['adaptive'] for r in pairs['runs'] if r['id']==i)
+  assert w==38 and side=='XZ'[i%2] and case['calls']==paired[2]
+  assert case['receipt'][:5]==[i,paired[0],1,(244722,243708)[i%2],10] and case['receipt'][-1]==[]
