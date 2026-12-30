@@ -1,4 +1,4 @@
-"""Reproduce §§2.1–2.4 and Appendix A.2 using the published arrays. Python 3.10+.
+"""Reproduce Section 3 and Appendix A.2 using the published arrays. Python 3.10+.
 Run python3 -B check_ring.py to reproduce Table 1.
 This finite arithmetic check neither searches for logical operators nor reads job records.
 """

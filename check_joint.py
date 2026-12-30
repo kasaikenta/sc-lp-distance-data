@@ -1,4 +1,4 @@
-"""Exact checks for the 13-point example in Appendix C.2. No code or search inputs."""
+"""Exact checks for the 13-point example in Appendix E.2. No code or search inputs."""
 from itertools import combinations
 from fractions import Fraction
 if not __debug__:

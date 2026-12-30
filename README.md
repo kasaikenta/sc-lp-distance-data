@@ -1,55 +1,40 @@
-# Quantum LDPC Code Constructions with Locality on a Ring
+# Distance verification for *Quantum LDPC Code Constructions with Locality on a Ring*
 
-Data and verification programs for two quantum low-density parity-check codes built from circulant permutation matrices (CPMs) and affine permutation matrices (APMs). **The affine code has minimum distance 40.** Release [v1.2.0](https://github.com/kasaikenta/sc-lp-distance-data/releases/tag/v1.2.0) includes the TSUBAME result, the complete exclusion records through weight 38 and the [weight-40 X logical support](witness40.json).
+The paper defines both codes. Example 2 specifies the circulant blocks by four small arrays. Example 8 gives the initial columns and recurrence coefficients for the affine blocks. The matrices here record the inputs used in the distance searches. You can rebuild them from those examples before checking the results.
 
-| Paper | Permutation blocks | Length n | Dimension k | Maximum delay | Excluded through W | Logical weight | Unrestricted distance |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| §2.9.1, Result 1 | (4,10) circulant (CPM) | 3980 | 802 | 51 | 44 | 84 | 46 ≤ d ≤ 84 |
-| §2.9.2, Result 2 | (3,8) affine (APM) | 3880 | 974 | 30 | 38 | 40 | **d = 40** |
+| Table 2 | Directly checkable upper bounds | Lower bound using the search records | Conclusion |
+| --- | --- | --- | --- |
+| 3,980 qubits, CPM | X and Z logical supports of weight 84 | Window and ring exclusions through 44, even weight and sector exchange | 46 ≤ d_X = d_Z ≤ 84 |
+| 3,880 qubits, APM | X weight 40 and Z weight 48 | Exclusions through 38 in each sector and even weight | **d = d_X = 40**, 40 ≤ d_Z ≤ 48 |
 
-[Machine-readable results](results.json) combine the construction parameters in Section 2 with the distances in Table 4. The maximum delays are optimal for the fixed arrays within the phase orders of §2.4. A permutation exchanges the CPM sectors, giving equal X and Z distances.
+## Follow the verification
 
-## Why the APM distance is 40
-
-1. The TSUBAME and local searches covered [192,000 units in each sector](evidence/result38.json). No nontrivial logical support of weight at most 38 was reported.
-2. Each column has weight three. Summing the syndrome bits modulo two gives the parity of the support size. A zero syndrome therefore rules out weight 39.
-3. TSUBAME found an X support of weight 40 in unit 30,756. It has zero Z-check syndrome and meets the [weight-48 Z support](upper48.json) only at qubit 811. This odd intersection proves that the X operator is nontrivial.
-
-Thus **d = d_X = 40** and **40 ≤ d_Z ≤ 48**. The minimum weight among supports fixed by the column rotation is 48 (§2.7.1). The unrestricted search uses symmetry to select the starting qubit and allows the support to break that rotation. The weight-40 search stopped after a hit. The full set of minimum supports and the exact Z distance remain undetermined.
-
-## Reproduce the checks
-
-[Download the tagged archive](https://github.com/kasaikenta/sc-lp-distance-data/archive/refs/tags/v1.2.0.zip) and run `python3 -B verify.py` in the extracted directory, or use Git.
+Use Python 3.10 or later with assertions enabled. These commands use the standard library and run locally.
 
 ~~~sh
-git clone --branch v1.2.0 --depth 1 https://github.com/kasaikenta/sc-lp-distance-data.git
+git clone --depth 1 https://github.com/kasaikenta/sc-lp-distance-data.git
 cd sc-lp-distance-data
-git rev-parse HEAD
+python3 -B check_inputs.py
 python3 -B verify.py
 ~~~
 
-The quick check uses Python 3.10 or later with assertions enabled and only the standard library. It verifies [SHA256SUMS](SHA256SUMS), reconstructs the matrices and phase maps, recomputes the row-difference bounds, checks logical supports and reads every completed unit. It also checks the timing aggregates, 5,600 parity cases and the example in Appendix C.2. It runs in a temporary directory.
+1. **Rebuild the inputs and check the upper bounds.** [check_inputs.py](check_inputs.py) starts with the printed tables, applies the phase and sheet maps, and compares all six matrix files byte for byte. It uses the regenerated rows to test the syndrome and binary rank of each support. For the CPM pair the rank goes from 1,589 to 1,590. For the APM pair it goes from 1,453 to 1,454. The latter supports intersect only at qubit 811. To generate the matrices in isolation, copy just this script and run `python3 -B check_inputs.py --write rebuilt` with a new output directory.
+2. **Check coverage of the lower-bound searches.** [verify.py](verify.py) checks [file hashes](SHA256SUMS), matrix reconstruction, the logical supports, and the recorded partitions. Start with [the CPM replacement unit](EVIDENCE.md#cpm-cutoff-44) or [APM unit 30756 at two cutoffs](EVIDENCE.md#trace-unit-30756). The final APM check accounts for 384,000 distinct completed units.
+3. **Rerun selected searches.** With a C++17 compiler, use `python3 -B replay40.py` for the APM path lists, eight controls at weight 38 and the weight-40 hit. Use `python3 -B replay.py units` for selected CPM window and ring units and earlier APM controls. [Other replays](EVIDENCE.md#optional-checks) include generating the CPM frontiers.
 
-For the new result alone, use `python3 -B check_distance40.py`. To regenerate the ordered paths, rerun eight weight-38 controls and recover the weight-40 support, run `python3 -B replay40.py` with a C++17 compiler. Neither command requires cluster access.
+**What remains dependent on the original computation?** The records show how paths were assigned and which units finished. They omit individual pruning decisions. Checking coverage or replaying selected units leaves the other exclusions dependent on the original searches. The APM search at weight 40 stopped at a hit. Its exact Z distance and the complete set of minimum supports remain open.
 
-**Evidence limit.** The lower bounds rely on the original exhaustive computations. Complete partition coverage and selected reruns do not independently verify every pruning decision. The upper bounds can be checked directly from the matrices and supports. [Evidence guide](EVIDENCE.md) · [Optional checks](EVIDENCE.md#optional-checks)
+## Find the evidence
 
-## Find the data by paper section
+| Paper | What to inspect |
+| --- | --- |
+| §§3.1–3.2, Appendix A | [Matrix orders and correspondence with the paper](MATRICES.md). CPM supports use search order. APM supports use block order. |
+| Appendix B.5.1 and F.1 | [CPM weight-84 supports](pair.json), [sector exchange](check_paper.py), [window and ring counts](evidence/ring44.json), [coverage checks](check_evidence.py) |
+| Appendix B.5.2 and F.2 | [APM X support](witness40.json), [Z support](upper48.json), [completed units](evidence/w38.jsonl.gz), [summary](evidence/result38.json), [coverage checks](check_distance40.py) |
+| Appendix B.3.1 | [Rotation-fixed X supports](evidence/orbits-X.json), [Z supports](evidence/orbits-Z.json), [restricted census](evidence/census.py). The restricted minimum of 48 does not bound the unrestricted minimum from below. |
+| Appendix C, Tables 3 and 4 | [CPM measurements](comparison.csv), [APM paths](evidence/paths.jsonl), [timing methods](EVIDENCE.md#timing) |
+| Appendices D and E | [Local cost checks](states.py), [13-point example](check_joint.py) |
 
-| Paper | Question | Files |
-| --- | --- | --- |
-| §§2.1–2.3, Figures 1–4, Appendix A | How do the permutation blocks give the full check matrices and phase maps? | [Matrix conventions](MATRICES.md), [CPM exponents](code.cpm), [APM coefficients](code.json), [reconstruction](from_compact.py) |
-| §2.4, Table 1 | Which arrays admit three sections in a common phase order? | [CPM delays](delays-199.json), [APM delays](delays-97.json), [row-difference calculation](check_ring.py) |
-| §§2.5–2.6, 2.9.1, Appendix D.1 | How are the CPM bounds obtained? | [Weight-84 pair](pair.json), [sector exchange](check_paper.py), [window and ring](EVIDENCE.md#cpm-cutoff-44) |
-| §2.7.1, Proposition 1 | What happens for rotation-invariant supports? | [X orbits](evidence/orbits-X.json), [Z orbits](evidence/orbits-Z.json), [census](evidence/census.py), [translated ranks and pairing](check_paper.py) |
-| §2.8, Appendices B–C | How do parity and prefix bounds interact? | [Local costs](states.py), [13-point example](check_joint.py) |
-| §§2.9.2–2.9.3, Appendix D.2 | How are the unrestricted APM distance and orbit size checked? | [Unit records](evidence/w38.jsonl.gz), [TSUBAME hit](witness40.json), [coverage and algebra](check_distance40.py), [replay](replay40.py) |
-| §3.1, Table 2 | How do symmetry and position affect CPM search? | [CPM measurements](comparison.csv), [independent check](comparison_check.py) |
-| §3.2, Table 3 | How long do the two local cost updates take? | [243 paths](evidence/paths.jsonl), [strata](evidence/validation.jsonl), [six complete units](evidence/full_pairs.json), [timings](EVIDENCE.md#timing) |
-| §3.3, Table 4 | What are the unrestricted distances? | [Results](results.json), [CPM summary](evidence/ring44.json), [APM summary](evidence/result38.json) |
+## Data version
 
-## Citation and version history
-
-Kenta Kasai, *Data for Quantum LDPC Code Constructions with Locality on a Ring*, version 1.2.0, 2026. Cite the [release](https://github.com/kasaikenta/sc-lp-distance-data/releases/tag/v1.2.0) and its commit. See [CITATION.cff](CITATION.cff).
-
-The [earlier release v1.1.0](https://github.com/kasaikenta/sc-lp-distance-data/releases/tag/v1.1.0) contains the APM exclusion through weight 36. Its matrices, logical supports of weight 48 and timing records are unchanged. The repository address and prior tags remain stable.
+The underlying records are from [v1.2.0](https://github.com/kasaikenta/sc-lp-distance-data/releases/tag/v1.2.0), commit [00d9eec](https://github.com/kasaikenta/sc-lp-distance-data/tree/00d9eec0ffcc94812b7130d27b880c462c194601). Cite the [dataset](CITATION.cff) for those records. The current branch adds the reader guide and input check. The tagged release preserves its original instructions. In the archived [results](results.json), section labels 2.9.1 and 2.9.2 correspond to Appendices B.5.1 and B.5.2 in the revised paper.

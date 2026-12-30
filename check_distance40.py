@@ -1,4 +1,4 @@
-"""Check Appendix D.2 records and the explicit X logical support of Result 2."""
+"""Check Appendix F.2 records and the explicit X logical support of Result 2."""
 from collections import Counter
 import gzip
 import hashlib
@@ -124,4 +124,4 @@ if __name__ == '__main__':
                                 maximum_delay=51, W=44, logical_weight=84,
                                 d_lower=read('evidence/ring44.json')['lower'], d_upper=84,
                                 sector_exchange=True)
-    print('Given the archived exclusions, Table 4 gives d = d_X = 40 and 40 <= d_Z <= 48 for APM.')
+    print('Given the archived exclusions, Table 2 gives d = d_X = 40 and 40 <= d_Z <= 48 for APM.')

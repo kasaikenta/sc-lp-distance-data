@@ -1,4 +1,4 @@
-"""Replay the APM search boundaries, eight controls and the X hit in Appendix D.2."""
+"""Replay the APM search boundaries, eight controls and the X hit in Appendix F.2."""
 import hashlib
 import json
 import os
