@@ -1,5 +1,7 @@
 # Evidence for Quantum LDPC Code Constructions with Locality on a Ring
 
+For the direct upper-bound tests in Appendix F, run `python3 -B check_inputs.py`. The [script](check_inputs.py) regenerates the rows from Examples 2 and 8 before comparing them with the search inputs. Each support must have zero syndrome against the opposite checks and must raise the rank of the same-sector checks by one. For the lower bounds, run `python3 -B verify.py` and inspect the coverage checks below.
+
 All indices start at zero. The quick check in [verify.py](verify.py) uses exact integer arithmetic for the combinatorial tests, binary elimination for ranks and rational arithmetic for the linear programming example. Recorded timing comparisons use floating point arithmetic. [MATRICES.md](MATRICES.md) specifies the two coordinate orders. Never mix rows or support indices from different orders.
 
 [APM distance 40](#apm-cutoff-38-and-the-tsubame-hit) · [CPM cutoff 44](#cpm-cutoff-44) · [Timing](#timing) · [Optional checks](#optional-checks)

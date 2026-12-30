@@ -13,7 +13,7 @@ All indices start at zero. A line in a check file lists the column indices of th
 
 Read Δ and B on each side from Example 2 and set A = 1. The archived [exponents](code.cpm) are the shifts with residues Δ modulo 199 and B modulo 2. [labels.json](labels.json) stores the centered phase shifts E and the sheet shifts B. In these combined files the X rows come first.
 
-The lists named physical in [pair.json](pair.json) use **search order**. Column 398l + z becomes 20v + 2l + s. A check with phase t and sheet h becomes row 8((t − max E[j,:]) mod 199) + 2j + h in its own sector (§3.1.2). Thus block column index 811 becomes 305 in search order and 3945 in the common phase order. Apply the same permutation to a support and its matrix before testing its syndrome.
+The lists named physical in [pair.json](pair.json) use **search order**. Column 398l + z becomes 20v + 2l + s. A check with phase t and sheet h becomes row 8((t − max E[j,:]) mod 199) + 2j + h in its own sector (§3.1.2). Thus qubit 811 in block order (l = 2, z = 15) becomes 305 in search order and 3945 in the common phase order. Apply the same permutation to a support and its matrix before testing its syndrome.
 
 ## APM coordinates
 
